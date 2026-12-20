@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalkulator benih padi nasional</title>
+<meta name="description" content="Aplikasi penghitung kebutuhan benih padi nasional, per provinsi, dan per bulan. Pengguna menggeser luas tanam, takaran benih, dan hasil penangkaran, lalu melihat pemenuhan, benih sumber, rumus, dan sumber datanya. Ada pembuat kartu gambar untuk Instagram. Tampilannya sawah bertingkat saat senja dengan angka di dalam matahari. Nama lain: neraca benih, kalkulator perbenihan.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8ea,#0f1f1a);--ink:light-dark(#17351f,#f3f5e4);--mute:light-dark(#4d6350,#b3c4b0);--card:light-dark(#fff,#1a3028);--line:light-dark(#e3dcc3,#375247);--sun:light-dark(#ffd23f,#f5c83a);--coral:light-dark(#ff8a65,#b94c2d);--peach:light-dark(#ffe0cc,#3a2620);--leaf:light-dark(#dff0b8,#1d3d25);--field:light-dark(#1f7a43,#14432a);--ok:light-dark(#1b7a45,#63cf8f);--add:light-dark(#bb3f14,#ff9d73)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Nunito,Poppins,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,68px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+h1,h2,h3,.num{font-family:"Baloo 2",Poppins,"Segoe UI",sans-serif;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,60px);line-height:1.02;margin:0 0 12px}h2{font-size:clamp(27px,3.6vw,40px);line-height:1.08;margin:0 0 10px;max-width:22em}h3{font-size:22px;line-height:1.2;margin:0 0 8px}
+p{margin:0 0 14px;max-width:66ch}.s{font-size:14px}.mute{color:var(--mute)}b{font-weight:800}a{color:inherit}.ok{color:var(--ok)}.add{color:var(--add)}
+label{display:block;font-size:14px;font-weight:700}input,select,button{font:inherit;font-weight:700;font-size:16px;color:var(--ink);min-height:46px;border:2px solid var(--line);border-radius:16px;background:var(--card);padding:8px 14px}
+input:not([type=checkbox]):not([type=range]),select{width:100%;font-variant-numeric:tabular-nums}
+button{cursor:pointer;border-radius:99px;padding:8px 20px}button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}button.go{background:var(--coral);border-color:var(--coral);color:light-dark(#2b0f05,#fff)}
+:focus-visible{outline:3px solid var(--add);outline-offset:3px}input[aria-invalid=true]{border-color:var(--add)}
+input[type=range]{width:100%;min-height:44px;padding:0;border:0;background:none;-webkit-appearance:none;appearance:none;cursor:grab}input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#8bc34a,#ffd23f)}input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#8bc34a,#ffd23f)}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:var(--coral);border:4px solid var(--card);box-shadow:0 0 0 2px var(--coral)}input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--coral);border:4px solid var(--card);box-shadow:0 0 0 2px var(--coral)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:16px;align-items:end}.card{background:var(--card);border-radius:28px;padding:22px}
+.chk{display:flex;gap:10px;align-items:center;min-height:46px}.chk input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--ok)}
+.bar{height:18px;border-radius:9px;background:color-mix(in srgb,var(--add) 24%,transparent);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--ok);transition:width .5s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<style>
+.hero{position:relative;min-height:min(760px,94vh);display:grid;color:#3a1608;isolation:isolate;background:#ffb08a}.hero>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero .in{width:100%;padding:clamp(24px,4vw,48px) max(5vw,16px) 290px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;max-width:1280px}
+.hero p{font-size:18px;font-weight:700;max-width:34ch}.sun{justify-self:center;text-align:center;color:#3a1608;padding:34px 0;width:min(330px,80vw)}.sun .num{font-size:clamp(46px,5.6vw,66px);line-height:.95;display:block}.sun span{font-weight:800}
+.hero button{background:#fff8ea;border-color:#fff8ea;color:#17351f}.hero button.on{background:#17351f;border-color:#17351f;color:#fff8ea}
+@keyframes ayun{50%{transform:rotate(3.5deg)}}.ayun{transform-box:fill-box;transform-origin:50% 100%;animation:ayun 4s ease-in-out infinite}
+.mlm,.mlm .sun{color:#fff3d6}.mlm .sun{color:#2a2206}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr);gap:10px;padding-bottom:330px}.sun{padding:40px 0}.hero button{font-size:15px;padding:8px 13px}.hero .row{gap:8px}}</style>
+<header class="hero" id="hero"><svg id="sawah" role="img" aria-labelledby="capS"></svg><div class="in"><div>
+<h1>Berapa benih padi yang kita butuhkan?</h1><p>Geser angkanya dan lihat sawahnya menguning.</p>
+<div class="row" role="group" aria-label="Sasaran tanam benih langsung rapat"><button id="p26">Sasaran 1,0 juta ha</button><button id="p15">Sasaran 1,5 juta ha</button></div></div>
+<div class="sun" id="sun" aria-live="polite"><span>Kebutuhan setahun</span><b class="num" id="oNeed"></b><span>ton benih</span><br><span id="oPct"></span></div></div></header>
+
+<style>.atur{background:var(--field);padding-top:20px}.atur .cap{color:#fff;font-weight:700;margin-bottom:22px}.main{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px}.sl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}.sl{align-items:end}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tiles div{border-radius:28px;padding:20px;display:flex;flex-direction:column;justify-content:end;min-height:150px;font-weight:700;line-height:1.3;color:#2b1405}.tiles .num{font-size:clamp(26px,3.2vw,42px);line-height:1;margin-bottom:6px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);scrollbar-width:none}.nav a{flex:none;font-weight:800;text-decoration:none;padding:9px 18px;border-radius:99px;background:var(--leaf)}.nav a:last-child{background:var(--coral);color:light-dark(#2b0f05,#fff)}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.sl{grid-template-columns:minmax(0,1fr)}.tiles div{padding:16px;min-height:130px}}</style>
+<section class="band atur"><div class="in"><p class="cap" id="capS"></p><div class="main"><div class="card"><div class="sl">
+<label>Luas tanam benih langsung rapat (ha)<input id="rap" inputmode="decimal"><input type="range" data-s="rap" min="0" max="3000000" step="50000" aria-label="Geser luas tanam benih langsung rapat"></label>
+<label>Luas tanam reguler (ha)<input id="reg" inputmode="decimal"><input type="range" data-s="reg" min="5000000" max="13000000" step="50000" aria-label="Geser luas tanam reguler"></label>
+<label>Takaran tanam benih langsung rapat (kg/ha)<input id="tp" inputmode="decimal"><input type="range" data-s="tp" min="30" max="100" step="1" aria-label="Geser takaran tanam benih langsung rapat"></label>
+<label>Takaran reguler (kg/ha)<input id="tr" inputmode="decimal"><input type="range" data-s="tr" min="10" max="60" step="1" aria-label="Geser takaran reguler"></label>
+<label>Benih tersedia (ton)<input id="av" inputmode="decimal"><input type="range" data-s="av" min="0" max="500000" step="1000" aria-label="Geser benih tersedia"></label>
+<label>Hasil penangkaran (t/ha)<input id="y" inputmode="decimal"><input type="range" data-s="y" min="1" max="8" step="0.1" aria-label="Geser hasil penangkaran"></label>
+<label>Cadangan benih (% dari kebutuhan)<input id="cd" inputmode="decimal"></label><div style="align-self:end"><button id="reset">Kembalikan angka laporan</button></div>
+</div><p class="s add" id="err" role="status" aria-live="polite" style="margin:10px 0 0"></p></div>
+<div class="tiles"><div style="background:#ff8a65"><b class="num" id="oGap"></b>ton benih tambahan</div><div style="background:#ffd23f"><b class="num" id="oHa"></b>ha penangkaran tambahan</div><div style="background:#c5e17a"><b class="num" id="oReg"></b>ton untuk tanam reguler</div><div style="background:#ffc7b0"><b class="num" id="oRap"></b>ton untuk tanam benih langsung rapat</div></div></div></div></section>
+<nav class="nav" aria-label="Bagian"><a href="#bulanan">Per bulan</a><a href="#provinsi">Per provinsi</a><a href="#sumber-benih">Benih sumber</a><a href="#jalur">Bantuan dan pasar</a><a href="#rumus">Rumus</a><a href="#data">Sumber data</a><a href="#kartu">Kartu Instagram</a></nav>
+
+<style>.mon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:22px 0}.mon .card{text-align:center;padding:18px 16px}.mon svg{width:100%;height:190px;display:block}.mon .num{font-size:30px;line-height:1.1}.mon label{text-align:left;margin-top:8px}.mon .s{line-height:1.5}
+.cap4 .l{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 9.5em;gap:14px;align-items:center;margin:12px 0;font-weight:700}.cap4 .bar{height:34px;border-radius:17px;background:var(--leaf)}.cap4 .bar i{border-radius:17px;background:linear-gradient(90deg,#8bc34a,#ffd23f)}.cap4 .num{font-size:22px;line-height:1.1}
+@media(max-width:860px){.mon{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(74vw,270px);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:4px 16px 14px}.mon .card{scroll-snap-align:center}.cap4 .l{grid-template-columns:minmax(0,1fr) auto}.cap4 .bar{grid-column:1/-1;grid-row:2}}</style>
+<section class="band" id="bulanan"><div class="in"><h2 id="hBul"></h2>
+<p>Makin besar karungnya, makin besar kebutuhannya. Isi karung menunjukkan benih yang sudah tersedia dari penangkaran Juli–Oktober 2026.</p>
+<div class="grid"><label>Wilayah<select id="wil"></select></label><label>Target CPCL nasional (ha)<input id="tg" inputmode="decimal"></label><label>Benih untuk tanam benih langsung rapat (%)<input id="al" inputmode="decimal"></label><label class="chk"><input type="checkbox" id="st">Simpan kelebihan ke bulan berikutnya</label></div>
+<div class="mon" id="mon"></div><p class="s mute">CPCL adalah calon petani calon lokasi. Pilih satu provinsi untuk mengubah CPCL dan benih tersedianya. Jumlah 38 provinsi menjadi 1.000.001 ha karena pembulatan pada tabel Direktorat.</p>
+<h3 style="margin-top:34px">Seberapa luas sawah yang bisa dilayani?</h3><div class="cap4" id="cap"></div>
+<p class="s mute">Ini batas atas, karena benih yang sama juga melayani pasar bebas dan bantuan reguler. Alokasi 75% adalah asumsi perencanaan laporan untuk sasaran tahap pertama sekitar 550.000 ha.</p></div></section>
+
+<style>.prov{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}.prov .card{padding:16px 20px;border-radius:24px}.prov .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:6px}.prov .num{font-size:22px;line-height:1.2}.th{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin:20px 0}.th label{margin-top:10px}.ring{display:flex;gap:14px;align-items:center;margin-bottom:6px}.ring svg{width:86px;flex:none}.ring .num{font-size:24px;line-height:1.05}@media(max-width:760px){.prov{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band" id="provinsi" style="background:var(--leaf)"><div class="in"><h2>Provinsi mana yang perlu dibantu lebih dulu?</h2><p>Pemenuhan benih tanam benih langsung rapat, Januari–April 2027.</p>
+<div class="row"><label style="flex:1 1 200px">Cari provinsi<input id="cari" type="search"></label><label style="flex:1 1 200px">Urutkan<select id="urut"><option value="gap">Tambahan terbesar</option><option value="pct">Pemenuhan terendah</option><option value="cp">CPCL terluas</option><option value="nm">Nama provinsi</option></select></label></div>
+<div class="prov" id="prov"></div><button id="semua"></button>
+<h2 id="hPro" style="margin-top:56px"></h2><p>Ini kebutuhan setahun untuk seluruh pertanaman. Jawa Tengah dan Sulawesi Selatan memakai angka Direktorat selama luas dan takarannya tidak diubah.</p>
+<div class="th" id="tah"></div><div class="row"><label style="flex:0 1 260px">Provinsi lain<select id="baru"></select></label><button id="tambah" class="go">Tambahkan provinsi</button></div></div></section>
+
+<style>.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0}.tag{position:relative;border-radius:14px 14px 26px 26px;padding:52px 18px 20px;font-weight:700;line-height:1.35}.tag::before{content:"";position:absolute;top:16px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:light-dark(#ffe0cc,#3a2620)}.tag .num{display:block;font-size:clamp(25px,2.7vw,36px);line-height:1.05;margin:6px 0}@media(max-width:820px){.chain{grid-template-columns:repeat(2,minmax(0,1fr))}.tag{padding-inline:14px}}</style>
+<section class="band" id="sumber-benih" style="background:var(--peach)"><div class="in"><h2 id="hSum"></h2><p>Warna kartu mengikuti warna label benih. Hitungan ini belum termasuk cadangan, jumlah varietas, dan benih yang tidak lulus uji.</p>
+<div class="grid"><label>Benih sebar yang dihitung<select id="bs"><option value="gap">Tambahan nasional</option><option value="need">Seluruh kebutuhan nasional</option><option value="rap">Tanam benih langsung rapat</option><option value="pro">Tambahan provinsi pada kartu di atas</option></select></label><label>Takaran penangkaran (kg/ha)<input id="tk" inputmode="decimal"></label><label>Hasil BP (t/ha)<input id="yp" inputmode="decimal"></label><label>Hasil BD (t/ha)<input id="yd" inputmode="decimal"></label></div><div class="chain" id="chain"></div>
+<div class="card grid"><div><span class="num" style="font-size:44px;line-height:1" id="oUnit"></span><div id="oUnitL"></div></div><label>Luas per unit Mandiri Benih (ha)<input id="ul" inputmode="decimal"></label><label>Hasil per hektare (t/ha)<input id="uy" inputmode="decimal"></label></div></div></section>
+
+<style>.yr .l{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;align-items:center;margin:10px 0}.yr .t{display:flex;gap:4px;height:38px;font-size:14px;font-weight:800}.yr .t span{display:grid;place-items:center;overflow:hidden;white-space:nowrap;border-radius:19px}.key{display:flex;gap:8px 20px;flex-wrap:wrap;margin:18px 0 10px;font-weight:700}.key i{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-2px;margin-right:7px}</style>
+<section class="band" id="jalur"><div class="in"><h2 id="hJal"></h2><p>Sisanya mengisi pasar bebas dan saluran lain, jadi bantuan sebaiknya tidak mengurangi pasokan petani lain.</p>
+<label style="max-width:260px">Benih program bantuan (ton)<input id="pg" inputmode="decimal"></label>
+<div class="key s"><span><i style="background:#ff8a65"></i>Program bantuan</span><span><i style="background:#1b7a45"></i>Pasar bebas dan lainnya</span><span><i style="border:2px dashed var(--add)"></i>Belum terpenuhi</span></div><div class="yr" id="yr"></div><p class="s mute">Angka di dalam batang dalam ribu ton.</p></div></section>
+
+<style>.rum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}.rum .card{display:flex;flex-direction:column;gap:8px}.rum h3{margin:0}.rum p{margin:0}.rum .p{background:var(--leaf);border-radius:16px;padding:10px 14px;font-weight:800;font-variant-numeric:tabular-nums}.rum .card>:last-child{margin-top:auto}table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left}td,th{padding:8px 8px 8px 0;border-bottom:1px solid var(--line)}.n{text-align:right;font-variant-numeric:tabular-nums}.rum .card:last-child:nth-child(odd){grid-column:1/-1}@media(max-width:760px){.rum{grid-template-columns:minmax(0,1fr)}}summary{font-weight:800;cursor:pointer;min-height:44px;padding:10px 0}</style>
+<section class="band" id="rumus" style="background:var(--sun);--ink:light-dark(#17351f,#f3f5e4)"><div class="in" style="color:#2b2205"><h2>Begini cara menghitungnya</h2><p>Baris hijau selalu memakai angka yang sedang Anda isi.</p><div class="rum" id="rum" style="color:var(--ink)"></div>
+<div class="row" style="align-items:center"><button id="salin">Salin semua hitungan</button><span id="pesan" role="status" style="font-weight:700"></span></div>
+<details class="card" style="color:var(--ink);margin-top:20px;padding-block:10px"><summary>Cocok tidak dengan laporan?</summary><p class="s">Dihitung dari angka awal, bukan isian Anda. Selisih kecil berasal dari pembulatan per provinsi pada tabel Direktorat.</p><table id="tUji"><thead><tr><th>Angka</th><th class="n">Aplikasi</th><th class="n">Laporan</th><th class="n">Selisih</th></tr></thead><tbody></tbody></table></details></div></section>
+
+<style>.src{columns:2;column-gap:40px;margin:18px 0 34px}.src div{break-inside:avoid;padding:12px 0;border-bottom:2px dotted var(--line)}.src b{display:block}@media(max-width:760px){.src{columns:1}}.bts li{margin-bottom:8px}</style>
+<section class="band" id="data"><div class="in"><h2>Dari mana angkanya?</h2><div class="src" id="src"></div><h3>Yang perlu diingat</h3><ul class="bts" style="max-width:72ch;padding-left:20px">
+<li>Hasil penangkaran 4 t/ha adalah asumsi Direktorat. Hasil rata-rata Program Mandiri Benih hanya 2,62 t/ha, sehingga kebutuhan penangkaran dapat lebih besar.</li>
+<li>Rumus memakai luas panen sebagai pendekatan luas tanam. Uji pada dua provinsi menghasilkan selisih +0,5% (Jawa Tengah) dan −2,9% (Sulawesi Selatan) terhadap angka Direktorat.</li>
+<li>Ketersediaan Lampung dan Kalimantan Barat memakai produksi benih pokok dan benih sebar tahun 2024.</li>
+<li>Susut selama penyimpanan dan pengiriman belum dihitung. Kesesuaian varietas juga belum diperhitungkan.</li>
+<li>Luas sasaran 1.003.873 ha dipakai untuk neraca tahunan, sedangkan CPCL terverifikasi 1.000.000 ha dipakai untuk neraca bulanan. Keduanya mengikuti bahan tayang Direktorat.</li></ul></div></section>
+
+<style>.ig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(24px,5vw,64px);align-items:center}.ig img{width:100%;aspect-ratio:4/5;display:block;border-radius:28px;transform:rotate(2deg);background:#ffb08a}.ig .row{margin-bottom:18px}@media(max-width:820px){.ig{grid-template-columns:minmax(0,1fr)}.ig img{transform:none;max-width:420px;margin:auto}}</style>
+<section class="band" id="kartu" style="background:var(--coral);color:light-dark(#2b0f05,#fff)"><div class="in ig"><div><h2>Bagikan hasilnya ke Instagram</h2><p>Kartu ukuran 1080 × 1350 piksel ini mengikuti angka yang sedang Anda isi.</p>
+<div class="row" role="group" aria-label="Isi kartu"><button data-isi="0">Setahun</button><button data-isi="1">Per bulan</button><button data-isi="2">Benih sumber</button></div>
+<div class="row" role="group" aria-label="Suasana kartu"><button data-sua="senja">Senja</button><button data-sua="pagi">Pagi</button><button data-sua="malam">Malam</button></div>
+<button id="simpan" hidden>Simpan gambar</button><p id="pIg" role="status" style="margin-top:14px;font-weight:700">Tekan lama atau klik kanan gambar untuk menyimpannya.</p></div><img id="ig" alt=""></div></section>
+<script>
+const D=[["Jawa Timur",[18890,38937,32328,91841],[5680,2019,1038,368]],
+["Jawa Barat",[16517,34045,23178,80302],[2250,1233,1755,688]],
+["Jawa Tengah",[14785,30474,21048,71880],[3899,2817,3471,644]],
+["Sulawesi Selatan",[8426,17367,24308,40964],[744,256,297,177]],
+["Sumatera Selatan",[3742,7713,15943,18192],[920,210,168,0]],
+["Sumatera Utara",[2813,5799,15459,13678],[123,100,120,1450]],
+["Lampung",[2015,4154,19120,9798],[2216,4,56,218]],
+["Aceh",[3673,7570,5297,17856],[798,447,146,310]],
+["Nusa Tenggara Barat",[2835,5844,5940,13786],[607,739,1599,1132]],
+["Sumatera Barat",[3245,6689,1016,15778],[401,280,77,315]],
+["Banten",[1350,2783,13420,6564],[234,673,480,923]],
+["Sulawesi Tengah",[2567,5291,4063,12479],[761,524,246,0]],
+["Nusa Tenggara Timur",[2112,4353,1375,10269],[559,186,26,39]],
+["Sulawesi Tenggara",[2082,4291,1047,10120],[292,92,56,40]],
+["Kalimantan Selatan",[1712,3528,2466,8323],[1098,1442,0,0]],
+["Bali",[1823,3758,1517,8865],[104,74,37,1]],
+["Kalimantan Barat",[583,1201,10498,2834],[138,89,0,0]],
+["Kalimantan Tengah",[1351,2786,3301,6571],[156,0,0,76]],
+["DI Yogyakarta",[1341,2764,4428,6520],[122,57,0,0]],
+["Bengkulu",[851,1755,1463,4139],[166,188,333,0]],
+["Papua Selatan",[1086,2239,0,5281],[0,0,0,0]],
+["Riau",[307,632,2268,1491],[92,16,0,438]],
+["Kalimantan Timur",[899,1852,0,4369],[84,0,5,0]],
+["Sulawesi Utara",[927,1911,0,4507],[33,4,0,0]],
+["Jambi",[0,0,6518,0],[259,156,56,792]],
+["Gorontalo",[764,1576,514,3717],[0,52,0,28]],
+["Sulawesi Barat",[370,763,3119,1799],[0,0,0,0]],
+["Maluku",[519,1069,0,2522],[0,37,176,0]],
+["Kepulauan Bangka Belitung",[0,0,1875,0],[0,0,0,0]],
+["Maluku Utara",[7,15,1425,35],[40,0,24,0]],
+["Papua Barat",[80,165,0,389],[0,0,0,0]],
+["Papua Tengah",[0,0,606,0],[0,0,0,0]],
+["Kalimantan Utara",[209,431,0,1017],[0,0,0,0]],
+["Papua",[54,110,0,261],[8,0,0,0]],
+["Kepulauan Riau",[28,57,0,134],[0,0,0,0]],
+["Papua Barat Daya",[4,8,0,18],[0,0,0,0]],
+["DKI Jakarta",[4,8,0,18],[0,0,0,0]],
+["Papua Pegunungan",[30,61,0,144],[0,0,0,0]]];
+</script>
+<script>{
+const $=i=>document.getElementById(i),B=['Januari','Februari','Maret','April'];
+const f=(v,d=0)=>(Object.is(v,-0)?0:v).toLocaleString('id-ID',{maximumFractionDigits:d,minimumFractionDigits:d}),pc=v=>f(v*100,1)+'%',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const g=v=>v.toLocaleString('id-ID',{maximumFractionDigits:3});
+const idx=n=>D.findIndex(d=>d[0]===n),sum=a=>a.reduce((x,y)=>x+y,0);
+// nilai awal: lihat tabel sumber data
+const awal=()=>({v:{reg:10660545,rap:1003873,tr:25,tp:70,av:202293.18,y:4,cd:0,al:100,tk:25,yp:3,yd:2,ul:10,uy:2.62,pg:70000},C:D.map(d=>[...d[1]]),A:D.map(d=>[...d[2]]),st:true,wil:-1,bs:'gap',urut:'gap',cari:'',
+ T:[{p:'Jawa Tengah',l:1674994,r:138187,a:32176.61,d:47865.34},{p:'Sulawesi Selatan',l:1041699,r:91065,a:11840.74,d:31056.3},{p:'Lampung',l:596017,r:35087,a:9971,d:null},{p:'Kalimantan Barat',l:263550,r:15116,a:1106,d:null}]});
+let S=awal();
+const dec={tr:2,tp:2,y:2,cd:1,al:1,tk:2,yp:2,yd:2,ul:2,uy:2,av:2},pos=['tp','y','yp','yd','ul','uy'];
+function baca(s,d){s=String(s).trim().replace(/\s/g,'');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(d&&/^\d+\.\d{1,2}$/.test(s));else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return /^\d*\.?\d+$/.test(s)?+s:NaN}
+const tulis=(v,k)=>v.toLocaleString('id-ID',{maximumFractionDigits:dec[k]??0});
+// model: angka Direktorat hanya berlaku pada takaran 25 dan 70 kg/ha
+const pakaiD=t=>t.d!=null&&S.v.tr===25&&S.v.tp===70;
+function hitung(S){const v=S.v,M={};
+ M.nr=v.reg*v.tr/1000;M.np=v.rap*v.tp/1000;M.dasar=M.nr+M.np;M.need=M.dasar*(1+v.cd/100);M.pct=M.need?v.av/M.need:1;M.gap=Math.max(0,M.need-v.av);M.ha=M.gap/v.y;
+ const q=v.tp/1000,al=v.al/100,n=S.C.map(c=>c.map(x=>x*q)),a=S.A.map(c=>c.map(x=>x*al));
+ M.n=n;M.a=a;M.nN=B.map((_,m)=>sum(n.map(x=>x[m])));M.aN=B.map((_,m)=>sum(a.map(x=>x[m])));M.cN=B.map((_,m)=>sum(S.C.map(x=>x[m])));
+ const isi=(n,a,st)=>{let s=0;return n.map((x,m)=>{s+=a[m];const u=Math.min(s,x);s=st?s-u:0;return u})};M.isi=isi;
+ M.P=D.map((d,i)=>{const need=sum(n[i]),t=sum(isi(n[i],a[i],S.st));return{i,nm:d[0],cp:sum(S.C[i]),need,av:sum(a[i]),pct:need?t/need:null,gap:Math.max(0,need-t)}});
+ const seb=st=>sum(n.map((x,i)=>sum(isi(x,a[i],st))));M.cap=[seb(false),sum(isi(M.nN,M.aN,false)),seb(true),sum(isi(M.nN,M.aN,true))].map(x=>x/q);
+ M.T=S.T.map(t=>{const r=((Math.max(0,t.l-t.r))*v.tr+t.r*v.tp)/1000,need=pakaiD(t)?t.d:r,gap=Math.max(0,need-t.a);return{...t,rumus:r,need,gap,pct:need?t.a/need:null,ha:gap/v.y}});M.Tg=sum(M.T.map(t=>t.gap));
+ M.src=b=>{const h=b/v.y,bp=h*v.tk/1000,hp=bp/v.yp,bd=hp*v.tk/1000,hd=bd/v.yd,bs=hd*v.tk;return{b,h,bp,hp,bd,hd,bs}};
+ M.base={gap:M.gap,need:M.need,rap:M.np,pro:M.Tg}[S.bs];M.s=M.src(M.base);M.pu=v.ul*v.uy;M.unit=Math.ceil(M.base/M.pu-1e-9);
+ return M}
+
+// gambar sawah: dipakai di bagian atas dan di kartu
+const PAL={senja:{a:'#ff8f6b',b:'#ffd9a8',sun:'#ffd23f',h:'#ffe58a',m:'#e9806a',m2:'#c96a6b',t:['#b9d368','#86bb4f','#4f9c48','#1f7a43'],w:'#ffe9bd',ink:'#3a1608'},pagi:{a:'#8fd6ef',b:'#e9f8ea',sun:'#ffd23f',h:'#fff0a8',m:'#7cc3b5',m2:'#57a893',t:['#d5e56e','#9ccc4f','#58ab4b','#1f7a43'],w:'#f4ffff',ink:'#123524'},malam:{a:'#15204a',b:'#7b4b72',sun:'#ffe08a',h:'#b9869a',m:'#3d3a68',m2:'#2c2f58',t:['#3f7a52','#2f6a48','#20573b','#14432a'],w:'#8fa6c9',ink:'#fff3d6'}};
+function scene(w,h,sx,sy,r,pct,p,o={}){const K=(y,a,k,q)=>x=>y+a*Math.sin(x/w*Math.PI*k+q),L=(fn,c)=>{let d=`M0 ${h}`;for(let i=0;i<=40;i++)d+=`L${(w*i/40).toFixed(1)} ${fn(w*i/40).toFixed(1)}`;return`<path d="${d}L${w} ${h}Z" fill="${c}"/>`},G=(fn,c,dy)=>{let d='';for(let i=0;i<=40;i++)d+=(i?'L':'M')+(w*i/40).toFixed(1)+' '+(fn(w*i/40)+dy).toFixed(1);return`<path d="${d}" fill="none" stroke="${c}" stroke-width="${h*.006}" opacity=".65"/>`};
+ const g=o.ground??h*.4,y0=h-g,u=o.u??1,id='sk'+Math.round(w);let s=`<defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${p.a}"/><stop offset=".75" stop-color="${p.b}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#${id})"/><circle cx="${sx}" cy="${sy}" r="${r*1.22}" fill="${p.h}" opacity=".4"/><circle cx="${sx}" cy="${sy}" r="${r}" fill="${p.sun}"/>`;
+ const aw=(x,y,k)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0 0a16 16 0 0 1 22-14a24 24 0 0 1 44-2a18 18 0 0 1 24 16z" fill="#fff" opacity="${p===PAL.malam?.16:.75}"/>`;s+=(o.cl||[[w*.43,y0*.12+30,u],[w*.86,y0*.3+40,u*1.1]]).map(q=>aw(...q)).join('');
+ const my=y0+g*.05,f5=o.mt??1;s+=`<path d="M0 ${my+g*.2}L0 ${my-g*.16*f5}Q${w*.12} ${my-g*.5*f5} ${w*.2} ${my-g*.46*f5}T${w*.46} ${my+g*.02}L${w*.6} ${my+g*.2}Z" fill="${p.m2}"/><path d="M${w*.3} ${my+g*.2}Q${w*.55} ${my-g*.2*f5} ${w*.72} ${my-g*.26*f5}T${w} ${my-g*.1*f5}V${my+g*.2}Z" fill="${p.m}"/>`;
+ const T=[K(y0+g*.06,g*.045,2.2,.4),K(y0+g*.22,g*.05,1.8,2.4),K(y0+g*.42,g*.05,2.1,4.6),K(y0+g*.72,g*.03,1.7,1)];
+ T.forEach((fn,i)=>{s+=L(fn,p.t[i]);if(i<3)s+=G(fn,p.w,g*.035)+G(fn,p.t[Math.min(3,i+1)],g*.075);
+  if(i===1){const x=w*.14,y=fn(x)+g*.03,k=u*1.1;s+=`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-24 0V-34M24 0V-34M-26-14H26" stroke="#5b2f18" stroke-width="5" stroke-linecap="round"/><path d="M-38-30L0-60L38-30Z" fill="#a4502a"/><path d="M0-60L38-30H12Z" fill="#7d381b"/></g>`}});
+ // 20 rumpun, tiap rumpun 5%
+ const rows=w<700||o.two?2:1,n=20/rows,on=Math.round(pct*20);for(let q=0;q<rows;q++)for(let i=0;i<n;i++){const j=q*n+i,x=w*(i+.5)/n+(q%2?w/n*.12:-w/n*.06),y=(rows>1&&!q?T[2]:T[3])(x)+g*(rows>1&&!q?.16:.1),k=Math.min(w/n/62,2.6)*(o.k??1);
+  s+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(2)})"><g class="ayun" style="animation-delay:-${(j*.37%4).toFixed(1)}s">`+(j<on?[-26,-13,0,13,26].map((a,z)=>`<path d="M0 0Q${a*.35}-34 ${a}-${58-Math.abs(a)*.5}" stroke="${z%2?'#2f8f45':'#57ad43'}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M${a} -${58-Math.abs(a)*.5}q${a<0?-9:9}-9 ${a<0?-17:17} 9" stroke="#ffc928" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M${a} -${58-Math.abs(a)*.5}q${a<0?-9:9}-9 ${a<0?-17:17} 9" stroke="#e09a12" stroke-width="2" fill="none"/>`).join(''):'<path d="M0 0Q-2-12-11-19M0 0V-24M0 0Q2-12 11-19" stroke="#d9ee8f" stroke-width="4" fill="none" stroke-linecap="round"/>')+'</g></g>'}
+ return s}
+const gelap=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+let M;
+function langit(){const e=$('hero'),w=e.clientWidth,h=e.clientHeight,a=e.getBoundingClientRect(),b=$('sun').getBoundingClientRect(),d=gelap();if(!w||!M)return;e.className='hero'+(d?' mlm':'');const v=$('sawah');v.setAttribute('viewBox',`0 0 ${w} ${h}`);v.innerHTML=scene(w,h,b.left-a.left+b.width/2,b.top-a.top+b.height/2,Math.min(b.width*.54,w*.43),Math.min(1,M.pct),d?PAL.malam:PAL.senja,{ground:270,u:w<700?.8:1.2,mt:w<761?.45:1,cl:w<761?[[w*.8,b.top-a.top-20,.7]]:0})}
+const karung=(p,k,i)=>{const d='M30 34Q50 26 70 34Q60 42 66 50Q92 70 90 112Q90 138 68 140H32Q10 138 10 112Q8 70 34 50Q40 42 30 34Z';return`<svg viewBox="0 0 100 150" role="img" aria-label="Karung terisi ${pc(p)}"><defs><clipPath id="kr${i}"><path d="${d}"/></clipPath></defs><g transform="translate(${50-50*k} ${143-143*k}) scale(${k})"><path d="${d}" fill="light-dark(#f3e3c0,#5a4a33)"/><g clip-path="url(#kr${i})"><path d="M0 ${140-p*92}q25-7 50 0t50 0V150H0Z" fill="#f2b21b"/><path d="M0 ${140-p*92}q25-7 50 0t50 0V150H0Z" fill="none" stroke="#c98509" stroke-width="3" stroke-dasharray="3 6"/><path d="M78 40Q96 80 78 145H110V40Z" fill="#000" opacity=".1"/></g><path d="${d}" fill="none" stroke="#8a5a24" stroke-width="3"/><path d="M33 49Q50 56 67 49" stroke="#bb3f14" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg>`};
+let buka=false,kISI=0,kSUA='senja',tIg;
+const tile=p=>p===null?'–':pc(p);
+function gambar(m){M=m;const v=S.v;
+ $('oNeed').textContent=f(M.need);$('oPct').textContent=`sudah tersedia ${pc(M.pct)}`;langit();$('capS').textContent=`Satu rumpun padi menguning mewakili 5% kebutuhan yang sudah tersedia. Bibit kecil menunggu dipenuhi.`;
+ $('oGap').textContent=f(M.gap);$('oHa').textContent=f(M.ha);$('oReg').textContent=f(M.nr);$('oRap').textContent=f(M.np);
+ $('p26').className=v.reg===10660545&&v.rap===1003873?'on':'';$('p15').className=v.reg===10164419&&v.rap===1500000?'on':'';
+ document.querySelectorAll('[data-s]').forEach(e=>{if(e!==document.activeElement)e.value=v[e.dataset.s]});
+ // bulanan
+ const w=S.wil,n=w<0?M.nN:M.n[w],a=w<0?M.aN:M.a[w],c=w<0?M.cN:S.C[w],u=M.isi(n,a,S.st),mx=Math.max(...n,1),nm=w<0?'nasional':'di '+D[w][0],lo=u.map((x,m)=>n[m]?x/n[m]:2),mi=lo.indexOf(Math.min(...lo));
+ $('hBul').textContent=Math.min(...lo)>=.9995?`Benih ${nm} cukup setiap bulan`:`${B[mi]} 2027 paling perlu dibantu, benih ${nm} baru terpenuhi ${pc(lo[mi])}`;
+ if(!$('mon').contains(document.activeElement))$('mon').innerHTML=B.map((b,m)=>`<div class="card"><h3>${b}</h3><div data-k="${m}"></div><div data-t="${m}" class="s"></div>${w<0?'':`<label>CPCL (ha)<input id="c${m}" inputmode="decimal" value="${tulis(S.C[w][m])}"></label><label>Benih tersedia (ton)<input id="a${m}" inputmode="decimal" value="${tulis(S.A[w][m])}"></label>`}</div>`).join('');
+ B.forEach((b,m)=>{const p=n[m]?u[m]/n[m]:1;document.querySelector(`[data-k="${m}"]`).innerHTML=karung(p,n[m]?.34+.66*Math.sqrt(n[m]/mx):.3,m);document.querySelector(`[data-t="${m}"]`).innerHTML=`<div class="num ${p>=.9995?'ok':'add'}">${p>=.9995?'Cukup':pc(p)}</div>${p<.9995?`<b class="add">perlu tambahan ${f(n[m]-u[m])} ton</b><br>`:'<b class="ok">semua kebutuhan terpenuhi</b><br>'}Kebutuhan ${f(n[m])} ton<br>Hasil bulan ini ${f(a[m])} ton<br>CPCL ${f(c[m])} ha${p<.9995&&S.st?`<br>Tanpa stok ${pc(Math.min(1,a[m]/n[m]))}`:''}`});
+ if(document.activeElement!==$('tg'))$('tg').value=tulis(sum(M.cN));
+ const tot=sum(M.cN)||1;$('cap').innerHTML=['Setiap provinsi sendiri','Saling kirim antarprovinsi','Simpan stok antarbulan','Simpan stok dan saling kirim'].map((t,i)=>`<div class="l"><span>${t}</span><div class="bar"><i style="width:${M.cap[i]/tot*100}%"></i></div><span class="n"><span class="num">${f(M.cap[i])} ha</span><br><span class="s">${pc(M.cap[i]/tot)}</span></span></div>`).join('');
+ const U={gap:(x,y)=>y.gap-x.gap,pct:(x,y)=>(x.pct??9)-(y.pct??9),cp:(x,y)=>y.cp-x.cp,nm:(x,y)=>x.nm.localeCompare(y.nm)}[S.urut],P=M.P.filter(p=>p.nm.toLowerCase().includes(S.cari.toLowerCase())).sort(U);
+ $('prov').innerHTML=(buka?P:P.slice(0,8)).map(p=>`<div class="card"><div class="t"><b>${p.nm}</b><span class="num ${p.gap>.5?'add':'ok'}">${tile(p.pct)}</span></div><div class="bar"><i style="width:${Math.min(100,(p.pct??0)*100)}%"></i></div><div class="s" style="margin-top:8px">${p.gap>.5?`<b>Perlu tambahan ${f(p.gap)} ton</b>`:'<b>Sudah cukup</b>'}<br>Kebutuhan ${f(p.need)} ton, tersedia ${f(p.av)} ton, CPCL ${f(p.cp)} ha</div></div>`).join('')||'<p>Provinsi tidak ditemukan.</p>';
+ $('semua').hidden=P.length<=8;$('semua').textContent=buka?'Ringkas lagi':`Lihat semua ${P.length} provinsi`;
+ // tahunan
+ const tb=$('tah');if(!tb.contains(document.activeElement))tb.innerHTML=S.T.map((t,i)=>`<div class="card"><h3>${t.p}</h3><div class="ring"><span id="tb${i}" style="display:contents"></span><div><span class="num add" id="tg${i}"></span><div class="s">ton tambahan, setara <b id="th${i}"></b> ha penangkaran</div></div></div><div class="s" id="tn${i}"></div>${['l','r','a'].map(k=>`<label>${{l:'Luas panen (ha)',r:'Tanam benih langsung rapat (ha)',a:'Benih tersedia (ton)'}[k]}<input id="t${k}${i}" inputmode="decimal" value="${tulis(t[k])}"></label>`).join('')}${i>3?`<button data-del="${i}" style="margin-top:12px">Hapus</button>`:''}</div>`).join('');
+ M.T.forEach((t,i)=>{const q=Math.min(1,t.pct??0),k=2*Math.PI*36;$('tb'+i).innerHTML=`<svg viewBox="0 0 90 90" role="img" aria-label="Terpenuhi ${tile(t.pct)}"><circle cx="45" cy="45" r="36" fill="none" stroke="var(--add)" opacity=".25" stroke-width="13"/><circle cx="45" cy="45" r="36" fill="none" stroke="var(--ok)" stroke-width="13" stroke-linecap="${q?'round':'butt'}" stroke-dasharray="${q*k} ${k}" transform="rotate(-90 45 45)"/><text x="45" y="50" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">${t.pct===null?'–':f(t.pct*100,1)+'%'}</text></svg>`;$('tg'+i).textContent=f(t.gap);$('th'+i).textContent=f(t.ha);$('tn'+i).innerHTML=`Kebutuhan <b>${f(t.need)} ton</b> (${pakaiD(t)?'angka Direktorat':'hasil rumus'})`});
+ $('hPro').textContent=`${S.T.length} provinsi perlu tambahan ${f(M.Tg)} ton benih dalam setahun`;
+ // benih sumber
+ const s=M.s;$('hSum').textContent=`${f(s.b)} ton benih sebar bermula dari ${s.bs>=1000?f(s.bs/1000,2)+' ton':f(s.bs,1)+' kg'} benih penjenis`;
+ $('chain').innerHTML=[['Benih penjenis (BS)',f(s.bs,1)+' kg','label kuning, dari institusi pemulia','#ffd23f','#2b2205'],['Benih dasar (BD)',f(s.bd,2)+' ton',`label putih, ${f(s.hd,2)} ha`,'#ffffff','#22301f'],['Benih pokok (BP)',f(s.bp,1)+' ton',`label ungu, ${f(s.hp,1)} ha`,'#6f3fa0','#fff'],['Benih sebar (BR)',f(s.b)+' ton',`label biru, ${f(s.h)} ha`,'#1c63b7','#fff']].map(x=>`<div class="tag" style="background:${x[3]};color:${x[4]}">${x[0]}<span class="num">${x[1]}</span><span class="s">${x[2]}</span></div>`).join('');
+ $('oUnit').textContent=f(M.unit)+' unit';$('oUnitL').textContent=`Mandiri Benih untuk ${f(M.base)} ton, pada ${f(M.pu,1)} ton per unit per musim`;
+ // jalur
+ const Y=[['2020',275981,186489,49582],['2021',269624,167366,58656],['2022',272905,137777,23579],['2023',264059,147460,28348],['2024',260163,165270,49941],['2025',283025,181049,61691],['Isian Anda',M.need,v.av,Math.min(v.pg,v.av)]],my=Math.max(...Y.map(y=>Math.max(y[1],y[2])));
+ $('yr').innerHTML=Y.map(y=>{const k=x=>x/my*100,z=x=>x/my>(innerWidth<600?.14:.06)?f(x/1000,1):'',q=Math.max(0,y[1]-y[2]);return`<div class="l"><b>${y[0]}</b><div class="t"><span style="width:${k(y[3])}%;background:#ff8a65;color:#2b0f05">${z(y[3])}</span><span style="width:${k(y[2]-y[3])}%;background:#1b7a45;color:#fff">${z(y[2]-y[3])}</span>${q?`<span style="width:${k(q)}%;border:2px dashed var(--add)">${z(q)}</span>`:''}</div></div>`}).join('');
+ $('hJal').textContent=v.pg>v.av?'Benih program melebihi seluruh benih yang tersedia':`Program bantuan memakai ${pc(v.av?v.pg/v.av:0)} benih yang tersedia`;
+ // rumus
+ const W='Direktorat Perbenihan Tanaman Pangan (Widowati, 2026)',t0=M.T[2]||M.T[0];
+ R=[['Kebutuhan benih','[(luas reguler × takaran reguler) + (luas tanam benih langsung rapat × takaran tanam benih langsung rapat)] ÷ 1.000 × (1 + cadangan)',`[(${f(v.reg)} × ${g(v.tr)}) + (${f(v.rap)} × ${g(v.tp)})] ÷ 1.000 × ${g(1+v.cd/100)} = ${f(M.need)} ton`,W+'. Cadangan adalah tambahan aplikasi, awalnya 0%'],
+ ['Tingkat pemenuhan','benih tersedia ÷ kebutuhan × 100',`${f(v.av)} ÷ ${f(M.need)} × 100 = ${pc(M.pct)}`,W],
+ ['Tambahan benih','kebutuhan − benih tersedia, paling kecil 0',`${f(M.need)} − ${f(v.av)} = ${f(M.gap)} ton`,W],
+ ['Tambahan penangkaran','tambahan benih ÷ hasil penangkaran',`${f(M.gap)} ÷ ${g(v.y)} = ${f(M.ha)} ha`,W],
+ ['Kebutuhan provinsi','[(luas panen − tanam benih langsung rapat) × takaran reguler + tanam benih langsung rapat × takaran tanam benih langsung rapat] ÷ 1.000',`${t0.p}: [(${f(t0.l)} − ${f(t0.r)}) × ${g(v.tr)} + ${f(t0.r)} × ${g(v.tp)}] ÷ 1.000 = ${f(t0.rumus)} ton`,'Laporan Bab III, dengan takaran Direktorat'],
+ ['Kebutuhan bulanan','CPCL × takaran tanam benih langsung rapat ÷ 1.000',`April nasional: ${f(M.cN[3])} × ${g(v.tp)} ÷ 1.000 = ${f(M.nN[3])} ton`,W],
+ ['Benih tersedia bulanan','luas penangkaran enam bulan sebelumnya × 4 t/ha × alokasi',`April nasional: ${f(M.aN[3]/(v.al/100||1))} ton × ${g(v.al)}% = ${f(M.aN[3])} ton`,W+'. Tonase awal sudah memakai 4 t/ha, jadi tidak berubah saat hasil penangkaran diubah'],
+ ['Luas yang dapat dipenuhi','Σ benih yang terpakai per bulan × 1.000 ÷ takaran tanam benih langsung rapat',`dengan stok dan kiriman: ${f(M.cap[3]*v.tp/1000)} × 1.000 ÷ ${g(v.tp)} = ${f(M.cap[3])} ha`,'Laporan Bab III, subbab 3.2.4'],
+ ['Benih pokok (BP)','(benih sebar ÷ hasil penangkaran) × takaran penangkaran ÷ 1.000',`(${f(s.b)} ÷ ${g(v.y)}) × ${g(v.tk)} ÷ 1.000 = ${f(s.bp,1)} ton`,'Wahyuni dkk. (t.t.) dan Widowati (2026)'],
+ ['Benih dasar (BD)','(BP ÷ hasil BP) × takaran penangkaran ÷ 1.000',`(${f(s.bp,1)} ÷ ${g(v.yp)}) × ${g(v.tk)} ÷ 1.000 = ${f(s.bd,2)} ton`,'Wahyuni dkk. (t.t.)'],
+ ['Benih penjenis (BS)','(BD ÷ hasil BD) × takaran penangkaran',`(${f(s.bd,2)} ÷ ${g(v.yd)}) × ${g(v.tk)} = ${f(s.bs,1)} kg`,'Wahyuni dkk. (t.t.)'],
+ ['Unit Mandiri Benih','benih ÷ (luas per unit × hasil per hektare), dibulatkan ke atas',`${f(M.base)} ÷ (${g(v.ul)} × ${g(v.uy)}) = ${f(M.unit)} unit`,'Setianingsih dkk. (2026)'],
+ ['Pasar bebas dan lainnya','benih tersedia − benih program',`${f(v.av)} − ${f(v.pg)} = ${f(v.av-v.pg)} ton`,'Laporan Bab III, dari data Widowati (2026)']];
+ $('rum').innerHTML=R.map(r=>`<div class="card"><h3>${r[0]}</h3><p>${r[1]}</p><p class="p">${r[2]}</p><p class="s mute">${r[3]}</p></div>`).join('');
+ clearTimeout(tIg);tIg=setTimeout(kartu,250)}
+// kartu Instagram
+async function kartu(){const W=1080,H=1350,p=PAL[kSUA],c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),v=S.v,F=(t,X,Y,z,o={})=>{x.font=`${o.w||800} ${z}px ${o.b?'Nunito,Poppins':'"Baloo 2",Poppins'},sans-serif`;x.textAlign=o.a||'center';x.fillStyle=o.c||p.ink;if(o.m)while(x.measureText(t).width>o.m&&z>20){z-=2;x.font=x.font.replace(/\d+px/,z+'px')}x.fillText(t,X,Y)};
+ try{await Promise.all([document.fonts.load('800 60px "Baloo 2"'),document.fonts.load('800 30px Nunito')])}catch(e){}
+ const w=S.wil,nm=w<0?'nasional':D[w][0],n=w<0?M.nN:M.n[w],a=w<0?M.aN:M.a[w],u=M.isi(n,a,S.st),s=M.s,q=kISI===1?(sum(n)?sum(u)/sum(n):1):M.pct;
+ const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${scene(W,H,540,kISI?-400:610,kISI?10:275,Math.min(1,q),p,{ground:470,u:2,k:1.15,cl:kISI?[]:[[40,420,1.7],[850,330,1.9]]})}</svg>`);try{await im.decode()}catch(e){return}x.drawImage(im,0,0);
+ const R2=(X,Y,w,h,r,c)=>{x.fillStyle=c;x.beginPath();x.roundRect(X,Y,w,h,r);x.fill()};
+ if(kISI===0){F('Berapa benih padi',540,130,86);F('yang kita butuhkan?',540,222,86);F('Kebutuhan setahun',540,500,38,{b:1,c:'#3a1608'});F(f(M.need),540,630,132,{c:'#3a1608',m:500});F('ton benih',540,692,46,{b:1,c:'#3a1608'});F(`tersedia ${pc(M.pct)}`,540,760,40,{b:1,c:'#3a1608'})}
+ else if(kISI===1){F('Benih per bulan, '+nm,540,130,76,{m:980});F('Januari–April 2027'+(S.st?', dengan stok antarbulan':''),540,195,38,{b:1});n.forEach((z,m)=>{const Y=240+m*145,r=z?u[m]/z:1;R2(70,Y,940,125,40,'#fff8ea');x.save();x.beginPath();x.roundRect(70,Y,940,125,40);x.clip();x.fillStyle='#ffd23f';x.fillRect(70,Y,940*r,125);x.restore();F(B[m],110,Y+79,48,{a:'left',c:'#3a1608'});F(r>=.9995?'cukup':pc(r),970,Y+66,50,{a:'right',c:'#3a1608'});F(`kebutuhan ${f(z)} ton`,970,Y+103,28,{a:'right',b:1,c:'#3a1608'})})}
+ else{F('Dari benih penjenis',540,130,82);F('menjadi benih sebar',540,216,82);[['Benih penjenis',f(s.bs,1)+' kg','#ffd23f','#2b2205'],['Benih dasar',f(s.bd,2)+' ton','#fff','#22301f'],['Benih pokok',f(s.bp,1)+' ton','#6f3fa0','#fff'],['Benih sebar',f(s.b)+' ton','#1c63b7','#fff']].forEach((r,i)=>{const e=(3-i)*36,Y=262+i*140;R2(70+e,Y,940-2*e,122,40,r[2]);F(r[0],110+e,Y+76,40,{a:'left',c:r[3],b:1});F(r[1],970-e,Y+80,52,{a:'right',c:r[3]})})}
+ x.fillStyle='#17351f';x.fillRect(0,H-74,W,74);const z0=awal(),ubah=JSON.stringify([S.v,S.C,S.A])!==JSON.stringify([z0.v,z0.C,z0.A]);F((ubah?'Simulasi dari data':'Dihitung dari data')+' Direktorat Perbenihan Tanaman Pangan (Widowati, 2026)'+(kISI===2?' dan Wahyuni dkk.':''),540,H-27,27,{b:1,c:'#fff8ea',m:1000});
+ $('ig').src=c.toDataURL('image/png');$('ig').alt=kISI===0?`Kartu: kebutuhan ${f(M.need)} ton benih setahun, tersedia ${pc(M.pct)}`:kISI===1?`Kartu pemenuhan benih per bulan, ${nm}`:'Kartu kebutuhan benih sumber';
+ document.querySelectorAll('[data-isi]').forEach(e=>e.className=+e.dataset.isi===kISI?'on':'');document.querySelectorAll('[data-sua]').forEach(e=>e.className=e.dataset.sua===kSUA?'on':'');kGbr=c}
+let kGbr,unduh;
+Promise.resolve({save:async({filename,data})=>{const l=document.createElement('a');l.href=URL.createObjectURL(data);l.download=filename;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(l.href),5000)}}).then(d=>{if(d){unduh=d;$('simpan').hidden=false;$('pIg').textContent=''}}).catch(()=>{});
+$('simpan').onclick=()=>kGbr.toBlob(async b=>{try{await unduh.save({filename:'kartu-benih-padi.png',data:b});$('pIg').textContent='Gambar siap dibagikan.'}catch(e){$('pIg').textContent='Gambar belum tersimpan. Tekan lama atau klik kanan gambar untuk menyimpannya.'}},'image/png');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.isi){kISI=+b.dataset.isi;kartu()}else if(b.dataset.sua){kSUA=b.dataset.sua;kartu()}else if(b.id==='semua'){buka=!buka;b.blur();jalan()}});
+document.addEventListener('input',e=>{const k=e.target.dataset?.s;if(!k)return;S.v[k]=+e.target.value;$(k).value=tulis(S.v[k],k);$(k).removeAttribute('aria-invalid');$('err').textContent='';jalan()});
+const ro=new ResizeObserver(langit);ro.observe($('hero'));new MutationObserver(langit).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',langit);document.fonts?.ready.then(langit);
+addEventListener('claude:export',e=>e.detail.setRows('#prov',M.P.map(p=>({Provinsi:p.nm,'CPCL (ha)':f(p.cp),'Kebutuhan (ton)':f(p.need),'Tersedia (ton)':f(p.av),Terpenuhi:tile(p.pct),'Tambahan (ton)':f(p.gap)}))));
+let R=[];
+const simpan=()=>{try{localStorage.setItem('benih1',JSON.stringify(S))}catch(e){}};
+function jalan(){gambar(hitung(S));simpan();window.claude?.hot?.snapshot?.(()=>S)}
+function isiForm(){for(const k in S.v)$(k).value=tulis(S.v[k],k);$('st').checked=S.st;$('bs').value=S.bs;$('urut').value=S.urut;$('cari').value=S.cari;$('wil').innerHTML='<option value="-1">Nasional</option>'+D.map((d,i)=>[d[0],i]).sort((a,b)=>a[0].localeCompare(b[0])).map(x=>`<option value="${x[1]}">${x[0]}</option>`).join('');$('wil').value=S.wil;pilihan();document.querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));$('err').textContent=''}
+function pilihan(){$('baru').innerHTML=D.map(d=>d[0]).filter(n=>!S.T.some(t=>t.p===n)).sort().map(n=>`<option>${n}</option>`).join('')}
+function cek(e,d,harus,maks){const x=baca(e.value,d),ok=x>=0&&!(harus&&x===0)&&!(x>(maks||1e9));e.setAttribute('aria-invalid',!ok);$('err').textContent=document.querySelector('[aria-invalid=true]')?'Ada isian yang belum sah. Isi dengan angka'+(harus?' lebih dari 0':'')+(maks?`, paling besar ${maks}`:'')+'. Hasil memakai angka sah terakhir.':'';return ok?x:null}
+addEventListener('input',ev=>{const e=ev.target,k=e.id;let x;
+ if(k in S.v){x=cek(e,dec[k],pos.includes(k),k==='al'||k==='cd'?100:0);if(x===null)return;S.v[k]=x}
+ else if(k==='tg'){x=cek(e,0,true);if(x===null)return;const t=sum(S.C.flat());if(t)S.C=S.C.map(c=>c.map(q=>q*x/t))}
+ else if(/^[ca]\d$/.test(k)){x=cek(e,0);if(x===null)return;(k[0]==='c'?S.C:S.A)[S.wil][k[1]]=x}
+ else if(/^t[lra]\d+$/.test(k)){x=cek(e,0);if(x===null)return;const t=S.T[+k.slice(2)];t[k[1]]=x;if(k[1]!=='a')t.d=null}
+ else if(k==='cari')S.cari=e.value;else return;jalan()});
+addEventListener('change',ev=>{const e=ev.target,k=e.id;if(k==='st')S.st=e.checked;else if(k==='wil')S.wil=+e.value;else if(k==='bs')S.bs=e.value;else if(k==='urut')S.urut=e.value;else{if(k in S.v&&e.getAttribute('aria-invalid')!=='true')e.value=tulis(S.v[k],k);return}e.blur();jalan()});
+addEventListener('click',ev=>{const e=ev.target.closest('button');if(!e)return;const k=e.id;
+ if(k==='p26'){S.v.reg=10660545;S.v.rap=1003873}else if(k==='p15'){S.v.reg=10164419;S.v.rap=1500000}else if(k==='reset')S=awal();
+ else if(k==='tambah'){const p=$('baru').value,i=idx(p);if(i<0)return;S.T.push({p,l:0,r:Math.round(sum(S.C[i])),a:0,d:null})}
+ else if(e.dataset.del){S.T.splice(+e.dataset.del,1)}
+ else if(k==='salin'){const t=['Ringkasan kalkulator benih padi',...R.map(r=>`${r[0]}\t${r[2]}`)].join('\n');(navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>$('pesan').textContent='Ringkasan sudah disalin. Tempelkan ke Word atau Excel.',()=>$('pesan').textContent='Peramban menolak penyalinan. Blok tabel rumus lalu salin manual.');return}else return;
+ e.blur();isiForm();jalan()});
+// sumber data
+const L=(t,u)=>`<a href="${u}">${t}</a>`,WD='Widowati (2026), bahan tayang Direktorat Perbenihan Tanaman Pangan, 11 Desember 2026. Tidak tersedia daring.',PA='https://satudata.pertanian.go.id/assets/docs/publikasi/';
+$('src').innerHTML=[['Luas tanam reguler dan tanam benih langsung rapat','10.660.545 ha dan 1.003.873 ha; pilihan kedua 10.164.419 ha dan 1.500.000 ha',WD],['Takaran benih','25 kg/ha reguler dan 70 kg/ha tanam benih langsung rapat',WD],['Hasil penangkaran','4 t/ha',WD],['Benih tersedia nasional 2026','202.293 ton, sampai 3 Desember 2026',WD],['CPCL dan penangkaran bulanan 38 provinsi','1.000.000 ha dan 51.283 ton',WD+' Luas penangkaran berasal dari laporan sertifikasi BPSB dan LSSMBTPH.'],['Kebutuhan dan ketersediaan Jawa Tengah dan Sulawesi Selatan','47.865 dan 32.177 ton; 31.056 dan 11.841 ton',WD],['Luas panen Lampung 2025','596.017 ha',L('BPS (2026)','https://www.bps.go.id/en/statistics-table/3/WmpaNk1YbGFjR0pOUjBKYWFIQlBSU3MwVHpOVWR6MDkjMyMwMDAw/luas-panen--produktivitas--dan-produksi-padi-menurut-provinsi.html?year=2025')],['Luas panen Kalimantan Barat 2025','263.550 ha','BPS, dikutip '+L('Negara (2026)','https://pontianakpost.jawapos.com/metropolis/2603050014/bps-catat-produksi-padi-kalbar-turun-meski-luas-panen-meningkat')],['Luas panen Jawa Tengah 2025','1.674.994 ha','BPS, dikutip '+L('Redaksi Joglosemar News (2026)','https://joglosemarnews.com/2026/10/bukan-hanya-beras-mengurai-rantai-pasok-hortikultura-jawa-tengah-dari-brebes-hingga-magelang/')],['Luas panen Sulawesi Selatan 2025','1.041.699 ha','Luas 2024 ditambah kenaikan menurut BPS, dikutip '+L('Hasanuddin (2026)','https://makassar.antaranews.com/berita/621042/produksi-padi-sulsel-2025-naik-signifikan')],['Produksi benih Lampung dan Kalimantan Barat 2024','9.971 ton dan 1.106 ton',L('Pusdatin (2025b), Statistik sarana pertanian 2025',PA+'477fa29566ff17d4488da00d955008da.pdf')],['Hasil BP, hasil BD, dan takaran penangkaran','3 t/ha, 2 t/ha, dan 25 kg/ha',L('Wahyuni, Widiastuti, dan Yuningsih (t.t.)','https://repository.pertanian.go.id/server/api/core/bitstreams/5f6be773-2306-4888-8e80-e57a0436c4c4/content')],['Unit Mandiri Benih','10 ha per unit dan 2,62 t/ha',L('Setianingsih, Rukmana, dan Widowati (2026)','https://www.antaranews.com/berita/5577567/penguatan-program-mandiri-benih-untuk-atasi-kelangkaan-benih')],['Kebutuhan, ketersediaan, dan benih program 2020–2025','Grafik bantuan dan pasar bebas',WD],['Benih program pada baris isian','70.000 ton, yaitu kebutuhan tanam benih langsung rapat Januari–April 2027','Dihitung dari CPCL 1.000.000 ha dan takaran 70 kg/ha']].map(r=>`<div><b>${r[0]}</b>${r[1]}<br><span class="s mute">${r[2]}</span></div>`).join('');
+{const s=awal(),M=hitung(s),u=M.src(M.need),z=n=>M.P[idx(n)];$('tUji').tBodies[0].innerHTML=[['Kebutuhan nasional 2026 (ton)',M.need,336785],['Tambahan benih nasional (ton)',M.gap,134492],['Kebutuhan nasional pada 1,5 juta ha (ton)',(10164419*25+1500000*70)/1000,359110],['Kebutuhan Lampung (ton)',M.T[2].rumus,16479],['Kebutuhan Kalimantan Barat (ton)',M.T[3].rumus,7269],['Tambahan empat provinsi (ton)',M.Tg,47576],['Penangkaran empat provinsi (ha)',M.Tg/4,11894],['Kebutuhan April 2027 (ton)',M.nN[3],33352],['Tambahan Sulawesi Selatan, Januari–April (ton)',z('Sulawesi Selatan').gap,4901],['Tambahan Kalimantan Barat, Januari–April (ton)',z('Kalimantan Barat').gap,831],['Luas tanpa stok dan kiriman (ha)',M.cap[0],385255],['Luas dengan kiriman (ha)',M.cap[1],519414],['Luas dengan stok (ha)',M.cap[2],631634],['Luas maksimum (ha)',M.cap[3],732614],['Benih pokok nasional (ton)',u.bp,2105]].map(r=>`<tr><td>${r[0]}</td><td class="n">${f(r[1])}</td><td class="n">${f(r[2])}</td><td class="n">${f(Math.round(r[1])-r[2])}</td></tr>`).join('')}
+function mulai(d){if(!d||!d.v)try{d=JSON.parse(localStorage.getItem('benih1'))}catch(e){}if(d?.v&&d.C?.length===38&&d.T){const a=awal();S={...a,...d,v:{...a.v,...d.v}}}isiForm();jalan()}
+window.claude?.hot?.ready?window.claude.hot.ready(mulai):mulai(window.claude?.hot?.data);
+}</script></body></html>
